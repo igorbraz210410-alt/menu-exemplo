@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>Brasa Burger | Sabor sem limites</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --orange:#ff5722;--yellow:#ffbd59;--black:#101010;
+ --panel:#191919;--muted:#aaa;--white:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.container{width:min(1160px,90%);margin:auto}
+header{height:76px;background:#101010ed;backdrop-filter:blur(15px);position:sticky;top:0;z-index:20;border-bottom:1px solid #ffffff12}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Oswald,sans-serif;font-size:27px;font-weight:700;letter-spacing:1px}
+.logo span{color:var(--orange)}
+.links{display:flex;gap:28px;font-size:13px;font-weight:700;color:#ddd}
+.links a:hover{color:var(--orange)}
+.cart-btn{border:1px solid #ffffff30;background:#222;color:white;padding:11px 16px;border-radius:8px}
+.cart-btn b{background:var(--orange);padding:3px 7px;border-radius:50%;margin-left:5px}
+.hero{min-height:640px;display:flex;align-items:center;background:linear-gradient(90deg,#090909 0%,#090909e8 40%,#09090940 100%),url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1800') center/cover}
+.hero-content{max-width:620px;padding:90px 0}
+.eyebrow{color:var(--orange);font-size:12px;letter-spacing:4px;font-weight:800}
+.hero h1{font-family:Oswald,sans-serif;font-size:clamp(54px,8vw,95px);line-height:.98;margin:24px 0;text-transform:uppercase}
+.hero h1 span{color:var(--orange)}
+.hero p{color:#ccc;line-height:1.8;max-width:450px;margin-bottom:32px}
+.primary{display:inline-block;background:var(--orange);color:white;padding:16px 25px;border:0;border-radius:5px;font-weight:800;transition:.25s}
+.primary:hover{background:#e34413;transform:translateY(-3px)}
+.secondary{display:inline-block;border:1px solid #ffffff50;padding:15px 24px;border-radius:5px;margin-left:10px;font-weight:700}
+.features{display:grid;grid-template-columns:repeat(3,1fr);background:#191919;border-block:1px solid #ffffff10}
+.feature{text-align:center;padding:25px 10px;border-right:1px solid #ffffff12}
+.feature strong{display:block;color:var(--yellow);font-size:14px;margin-bottom:6px}
+.feature span{font-size:12px;color:#999}
+section{padding:90px 0}
+.heading{text-align:center;margin-bottom:43px}
+.heading small{color:var(--orange);letter-spacing:3px;font-weight:800;font-size:11px}
+.heading h2{font-family:Oswald,sans-serif;font-size:43px;margin-top:10px;text-transform:uppercase}
+.heading p{color:var(--muted);font-size:14px;margin-top:10px}
+.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:35px}
+.filter{border:1px solid #444;color:#ddd;background:transparent;padding:10px 19px;border-radius:30px;font-size:13px}
+.filter.active,.filter:hover{background:var(--orange);border-color:var(--orange);color:white}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.product{background:var(--panel);border:1px solid #ffffff12;border-radius:12px;overflow:hidden;transition:.3s}
+.product:hover{transform:translateY(-6px);border-color:#ff572277}
+.product img{width:100%;height:220px;object-fit:cover;display:block}
+.product-info{padding:20px}
+.product-info h3{font-family:Oswald,sans-serif;font-size:23px}
+.product-info p{color:#aaa;font-size:13px;line-height:1.6;min-height:42px;margin:9px 0}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font-weight:800;color:var(--yellow);font-size:21px}
+.add{background:var(--orange);color:white;border:0;border-radius:6px;padding:11px 13px;font-size:12px;font-weight:800}
+.promo{background:linear-gradient(110deg,#8e210d,#fa5421);text-align:center;padding:65px 20px}
+.promo h2{font-family:Oswald,sans-serif;font-size:45px}
+.promo p{margin:12px 0 24px;color:#ffe0d4}
+.promo .primary{background:#111}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:55px}
+.about-grid img{width:100%;height:390px;object-fit:cover;border-radius:12px}
+.about-grid h2{font-family:Oswald,sans-serif;font-size:43px;margin:17px 0}
+.about-grid p{color:#aaa;line-height:1.9;font-size:14px}
+.reviews{background:#171717}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.review{padding:25px;background:#222;border-radius:10px;border:1px solid #ffffff10}
+.stars{color:var(--yellow);letter-spacing:3px;margin-bottom:15px}
+.review p{font-size:14px;color:#ccc;line-height:1.7}
+.review strong{display:block;margin-top:18px;font-size:13px}
+.contact{text-align:center}
+.contact-box{background:#1d1d1d;border:1px solid #ffffff15;padding:40px 20px;border-radius:12px}
+.contact-box p{color:#aaa;line-height:2;margin:15px 0 25px}
+footer{padding:30px 0;border-top:1px solid #ffffff15;text-align:center;color:#777;font-size:12px}
+.whatsapp{position:fixed;bottom:20px;right:20px;background:#20c763;color:white;padding:15px 19px;border-radius:40px;font-weight:800;z-index:30;box-shadow:0 5px 25px #0008}
+.overlay{display:none;position:fixed;inset:0;background:#000a;z-index:39}
+.overlay.show{display:block}
+.drawer{position:fixed;z-index:40;right:-420px;top:0;width:min(400px,90vw);height:100dvh;background:#191919;padding:25px;transition:.3s;display:flex;flex-direction:column}
+.drawer.open{right:0}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff20;padding-bottom:20px}
+.drawer-head h2{font-family:Oswald;font-size:26px}
+.close{background:none;color:white;border:0;font-size:28px}
+.cart-items{flex:1;overflow:auto;padding:20px 0}
+.cart-item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #ffffff15;font-size:13px}
+.qty{display:flex;align-items:center;gap:9px}
+.qty button{background:#333;color:white;border:0;border-radius:4px;padding:4px 9px}
+.total{border-top:1px solid #ffffff25;padding-top:20px}
+.total strong{font-size:22px;color:var(--yellow)}
+.total .primary{width:100%;margin-top:17px}
+.empty{text-align:center;color:#999;padding:40px 0}
+@media(max-width:750px){
+ .links{display:none}
+ .hero{min-height:570px;background-position:60% center}
+ .hero-content{padding:70px 0}
+ .features{grid-template-columns:1fr}
+ .feature{border-right:0;border-bottom:1px solid #ffffff12}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .product img{height:145px}
+ .product-info{padding:13px}
+ .product-info h3{font-size:19px}
+ .product-info p{font-size:12px;min-height:65px}
+ .product-bottom{align-items:flex-start;flex-direction:column}
+ .price{font-size:19px}
+ .add{width:100%}
+ .about-grid{grid-template-columns:1fr;gap:25px}
+ .about-grid img{height:260px}
+ .review-grid{grid-template-columns:1fr}
+ section{padding:65px 0}
+ .heading h2{font-size:36px}
+ .secondary{margin:12px 0 0}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="container nav">
+<a href="#inicio" class="logo">BRASA<span>.</span>BURGER</a>
+<nav class="links">
+<a href="#inicio">INÍCIO</a>
+<a href="#cardapio">CARDÁPIO</a>
+<a href="#sobre">SOBRE</a>
+<a href="#contato">CONTATO</a>
+</nav>
+<button class="cart-btn" onclick="openCart()">Sacola <b id="count">0</b></button>
+</div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+<div class="container">
+<div class="hero-content">
+<div class="eyebrow">• HAMBÚRGUER ARTESANAL •</div>
+<h1>O SABOR QUE <span>INCENDEIA</span> SUA FOME.</h1>
+<p>Ingredientes selecionados, carne suculenta e combinações irresistíveis. Aqui, cada mordida é uma experiência.</p>
+<a href="#cardapio" class="primary">Explorar cardápio ↗</a>
+<a href="#sobre" class="secondary">Nossa história</a>
+</div>
+</div>
+</section>
+
+<div class="features">
+<div class="feature"><strong>🔥 Feito na brasa</strong><span>Preparado na hora</span></div>
+<div class="feature"><strong>🥩 Ingredientes selecionados</strong><span>Qualidade em cada detalhe</span></div>
+<div class="feature"><strong>🍔 Sabor artesanal</strong><span>Combinações especiais</span></div>
+</div>
+
+<section id="cardapio">
+<div class="container">
+<div class="heading">
+<small>ESCOLHA SEU FAVORITO</small>
+<h2>Nosso cardápio</h2>
+<p>Seu próximo hambúrguer favorito está aqui.</p>
+</div>
+<div class="filters">
+<button class="filter active" onclick="filterMenu('todos',this)">Todos</button>
+<button class="filter" onclick="filterMenu('burgers',this)">Hambúrgueres</button>
+<button class="filter" onclick="filterMenu('combos',this)">Combos</button>
+<button class="filter" onclick="filterMenu('acompanhamentos',this)">Acompanhamentos</button>
+</div>
+<div class="products" id="products">
+
+<article class="product" data-category="burgers">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700" alt="Brasa clássico">
+<div class="product-info">
+<h3>Brasa Classic</h3>
+<p>Pão brioche, blend 160g, cheddar e molho especial.</p>
+<div class="product-bottom"><span class="price">R$ 29,90</span><button class="add" onclick="addItem('Brasa Classic',29.90)">+ Adicionar</button></div>
+</div>
+</article>
+
+<article class="product" data-category="burgers">
+<img src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=700" alt="Double cheese">
+<div class="product-info">
+<h3>Double Cheese</h3>
+<p>Dois blends, cheddar duplo e molho da casa.</p>
+<div class="product-bottom"><span class="price">R$ 36,90</span><button class="add" onclick="addItem('Double Cheese',36.90)">+ Adicionar</button></div>
+</div>
+</article>
+
+<article class="product" data-category="burgers">
+<img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=700" alt="Bacon supreme">
+<div class="product-info">
+<h3>Bacon Supreme</h3>
+<p>Carne artesanal, cheddar cremoso e bacon crocante.</p>
+<div class="product-bottom"><span class="price">R$ 34,90</span><button class="add" onclick="addItem('Bacon Supreme',34.90)">+ Adicionar</button></div>
+</div>
+</article>
+
+<article class="product" data-category="combos">
+<img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=700" alt="Combo especial">
+<div class="product-info">
+<h3>Combo Brasa</h3>
+<p>Hambúrguer clássico, batata frita e bebida.</p>
+<div class="product-bottom"><span class="price">R$ 42,90</span><button class="add" onclick="addItem('Combo Brasa',42.90)">+ Adicionar</button></div>
+</div>
+</article>
+
+<article class="product" data-category="combos">
+<img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=700" alt="Combo duplo">
+<div class="product-info">
+<h3>Combo Duplo</h3>
+<p>Dois burgers especiais e duas porções de batata.</p>
+<div class="product-bottom"><span class="price">R$ 69,90</span><button class="add" onclick="addItem('Combo Duplo',69.90)">+ Adicionar</button></div>
+</div>
+</article>
+
+<article class="product" data-category="acompanhamentos">
+<img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=700" alt="Batata frita">
+<div class="product-info">
+<h3>Batata Crocante</h3>
+<p>Porção de batatas douradas e crocantes.</p>
+<div class="product-bottom"><span class="price">R$ 16,90</span><button class="add" onclick="addItem('Batata Crocante',16.90)">+ Adicionar</button></div>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<div class="promo">
+<h2>HOJE É DIA DE BRASA!</h2>
+<p>Chame a galera e escolha seu combo favorito.</p>
+<a href="#cardapio" class="primary">Ver cardápio</a>
+</div>
+
+<section id="sobre">
+<div class="container about-grid">
+<img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=900" alt="Ambiente de restaurante">
+<div>
+<div class="eyebrow">NOSSA ESSÊNCIA</div>
+<h2>Não fazemos apenas hambúrgueres. Criamos momentos.</h2>
+<p>A Brasa Burger nasceu da paixão por comida de verdade. Selecionamos ingredientes, cuidamos de cada preparo e criamos combinações para transformar um simples lanche em uma experiência especial.</p>
+</div>
+</div>
+</section>
+
+<section class="reviews">
+<div class="container">
+<div class="heading">
+<small>QUEM EXPERIMENTA, APROVA</small>
+<h2>O que dizem nossos clientes</h2>
+</div>
+<div class="review-grid">
+<div class="review"><div class="stars">★★★★★</div><p>"Hambúrguer muito saboroso, ingredientes incríveis e atendimento excelente!"</p><strong>Cliente demonstrativo</strong></div>
+<div class="review"><div class="stars">★★★★★</div><p>"O combo é muito bem servido. Com certeza voltarei para experimentar outros sabores."</p><strong>Cliente demonstrativo</strong></div>
+<div class="review"><div class="stars">★★★★★</div><p>"A combinação de carne e queijo é sensacional. Recomendo muito!"</p><strong>Cliente demonstrativo</strong></div>
+</div>
+</div>
+</section>
+
+<section id="contato">
+<div class="container">
+<div class="contact-box">
+<div class="eyebrow">ESTAMOS ESPERANDO VOCÊ</div>
+<h2 style="font-family:Oswald;font-size:38px;margin-top:14px">Bateu a fome?</h2>
+<p>Faça seu pedido pelo WhatsApp ou venha conhecer nossa loja.<br>Endereço: adicione o endereço da hamburgueria.<br>Funcionamento: adicione os horários reais.</p>
+<a class="primary" href="#" onclick="openCart();return false">Fazer meu pedido ↗</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">© 2026 BRASA BURGER • Todos os direitos reservados.</div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/5511999999999" target="_blank">WhatsApp ↗</a>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer">
+<div class="drawer-head">
+<h2>Minha sacola 🛍️</h2>
+<button class="close" onclick="closeCart()" aria-label="Fechar sacola">×</button>
+</div>
+<div class="cart-items" id="cartItems"><div class="empty">Sua sacola está vazia.</div></div>
+<div class="total">
+<p>Total do pedido</p>
+<strong id="total">R$ 0,00</strong>
+<button class="primary" onclick="checkout()">Finalizar pelo WhatsApp</button>
+</div>
+</aside>
+
+<script>
+const cart={};
+
+function formatMoney(value){
+ return value.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+}
+
+function addItem(name,price){
+ if(cart[name]) cart[name].qty++;
+ else cart[name]={price,qty:1};
+ renderCart();
+}
+
+function changeQty(name,amount){
+ if(!cart[name])return;
+ cart[name].qty+=amount;
+ if(cart[name].qty<=0)delete cart[name];
+ renderCart();
+}
+
+function renderCart(){
+ const entries=Object.entries(cart);
+ const count=entries.reduce((sum,[name,item])=>sum+item.qty,0);
+ const total=entries.reduce((sum,[name,item])=>sum+item.qty*item.price,0);
+ document.getElementById('count').textContent=count;
+ document.getElementById('total').textContent=formatMoney(total);
+
+ const area=document.getElementById('cartItems');
+ if(!entries.length){
+  area.innerHTML='<div class="empty">Sua sacola está vazia.</div>';
+  return;
+ }
+
+ area.innerHTML=entries.map(([name,item])=>`
+ <div class="cart-item">
+  <div><strong>${name}</strong><br><span style="color:#ffbd59">${formatMoney(item.price)}</span></div>
+  <div class="qty">
+   <button onclick="changeQty('${name}',-1)" aria-label="Diminuir">−</button>
+   ${item.qty}
+   <button onclick="changeQty('${name}',1)" aria-label="Aumentar">+</button>
+  </div>
+ </div>`).join('');
+}
+
+function openCart(){
+ document.getElementById('drawer').classList.add('open');
+ document.getElementById('overlay').classList.add('show');
+}
+function closeCart(){
+ document.getElementById('drawer').classList.remove('open');
+ document.getElementById('overlay').classList.remove('show');
+}
+
+function checkout(){
+ const entries=Object.entries(cart);
+ if(!entries.length){
+  alert('Adicione algum produto antes de finalizar.');
+  return;
+ }
+ const lines=entries.map(([name,item])=>
+ `${item.qty}x ${name} - ${formatMoney(item.price*item.qty)}`
+ );
+ const total=entries.reduce((sum,[name,item])=>sum+item.qty*item.price,0);
+ const message='Olá! Quero fazer este pedido:\n'+lines.join('\n')+'\nTotal: '+formatMoney(total);
+ const phone='5511999999999';
+ window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank');
+}
+
+function filterMenu(category,button){
+ document.querySelectorAll('.filter').forEach(el=>el.classList.remove('active'));
+ button.classList.add('active');
+ document.querySelectorAll('.product').forEach(card=>{
+  card.style.display=(category==='todos'||card.dataset.category===category)?'':'none';
+ });
+}
+</script>
+</body>
+</html>
